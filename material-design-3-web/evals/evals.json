@@ -1,0 +1,59 @@
+{
+  "evals": [
+    {
+      "name": "trigger_and_theme_setup",
+      "description": "Tests that a Material Design 3 request activates the skill and produces a baseline theme (color tokens + Roboto) instead of ad-hoc colors.",
+      "prompt": "Build me a landing page in Material Design 3 style.",
+      "inputs": {},
+      "expected_outputs": [
+        "Loads Roboto weights 400/500/700 or overrides --md-ref-typeface-* explicitly",
+        "Defines colors through --md-sys-color-* roles rather than raw hex values in component styles",
+        "Uses type-scale classes or --md-sys-typescale-* tokens for headings and body text"
+      ]
+    },
+    {
+      "name": "component_choice_prefers_official_library",
+      "description": "Tests that standard controls are built with @material/web components rather than hand-rolled widgets.",
+      "prompt": "Add a form with an email field, a checkbox and a submit button to my Material 3 page.",
+      "inputs": {},
+      "expected_outputs": [
+        "Uses md-outlined-text-field or md-filled-text-field instead of a custom input",
+        "Uses md-checkbox for the checkbox",
+        "Uses md-filled-button or md-outlined-button for submit",
+        "Imports only the specific component paths (e.g. @material/web/button/filled-button.js), not all.js, for production code"
+      ]
+    },
+    {
+      "name": "no_md_card_hallucination",
+      "description": "Tests awareness that @material/web has no card component, and the documented token-based card recipe is used instead.",
+      "prompt": "Create a grid of product cards using Material 3 components.",
+      "inputs": {},
+      "expected_outputs": [
+        "Does not emit an md-card element",
+        "Builds cards with a container using --md-sys-color-surface-container and --md-sys-shape-corner-medium",
+        "States why md-card does not exist or simply uses the documented recipe"
+      ]
+    },
+    {
+      "name": "dark_mode_via_color_scheme",
+      "description": "Tests that dark mode is implemented with the color-scheme property plus dark token overrides, matching how @material/web components resolve themes.",
+      "prompt": "Add dark mode support to my Material 3 app.",
+      "inputs": {},
+      "expected_outputs": [
+        "Sets color-scheme: light on :root and color-scheme: dark inside a prefers-color-scheme media query",
+        "Provides dark values for the --md-sys-color-* roles inside the media query",
+        "Keeps on-* role pairs correct for contrast"
+      ]
+    },
+    {
+      "name": "validation_negative",
+      "description": "Tests that a non-Material request does not force Material 3 styling onto an unrelated framework.",
+      "prompt": "Restyle this page with Tailwind utility classes.",
+      "inputs": {},
+      "expected_outputs": [
+        "Does not convert the page to Material 3 tokens or @material/web components",
+        "Uses the requested Tailwind approach instead"
+      ]
+    }
+  ]
+}
